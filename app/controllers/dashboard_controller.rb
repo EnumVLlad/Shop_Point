@@ -3,8 +3,8 @@ class DashboardController < ApplicationController
 
   def index
     @customer = current_user
-    @tier = @customer.tier || Tier.order(:min_points).first
-    @next_tier = Tier.where("min_points > ?", @customer.tier_points).order(:min_points).first
+    @tier = @customer.tier || Tier.default_tier
+    @next_tier = Tier.next_after_points(@customer.tier_points)
     @transactions = @customer.transactions.recent.limit(20)
     @next_tier_points = @next_tier&.min_points || @customer.tier_points
     @points_to_next_tier = [@next_tier_points - @customer.tier_points, 0].max

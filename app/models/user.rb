@@ -11,12 +11,12 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable
 
   def assign_tier_from_points
-    self.tier = Tier.where("min_points <= ?", tier_points).order(min_points: :desc).first
+    self.tier = Tier.current_for_points(tier_points)
   end
 
   def dashboard_snapshot
-    current_tier = tier || Tier.order(:min_points).first
-    next_tier_record = Tier.where("min_points > ?", tier_points).order(:min_points).first
+    current_tier = tier || Tier.default_tier
+    next_tier_record = Tier.next_after_points(tier_points)
     next_tier_points = next_tier_record&.min_points || tier_points
     points_to_next_tier = [next_tier_points - tier_points, 0].max
     tier_progress = next_tier_record ? [(tier_points.to_f / next_tier_record.min_points * 100).round, 100].min : 100

@@ -1,6 +1,6 @@
 module Transactions
-  class Apply
-    include Interactor
+  class Apply < ApplicationInteractor
+    validate :required_transaction_data_present
 
     def call
       ActiveRecord::Base.transaction do
@@ -16,6 +16,10 @@ module Transactions
     end
 
     private
+
+    def required_transaction_data_present
+      errors.add(:base, "Missing transaction data") if %i[user amount order_number points eligible_amount].any? { |attribute| context.public_send(attribute).blank? }
+    end
 
     def broadcast_dashboard_update
       Turbo::StreamsChannel.broadcast_replace_to(

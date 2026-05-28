@@ -1,11 +1,13 @@
 module Api
   module V1
     class TransactionsController < ActionController::API
-      def create
-        user = User.find_by(id: transaction_params[:user_id])
+      before_action :set_user, only: :create
 
+      rescue_from ActiveRecord::RecordNotFound, with: :render_record_not_found
+
+      def create
         result = Transactions::Process.call(
-          user:,
+          user: @user,
           amount: transaction_params[:amount],
           redeemed_points: transaction_params[:redeemed_points],
           order_number: transaction_params[:order_number],
@@ -23,6 +25,14 @@ module Api
 
       def transaction_params
         params.require(:transaction).permit(:user_id, :amount, :redeemed_points, :order_number, :description)
+      end
+
+      def set_user
+        @user = User.find(transaction_params[:user_id])
+      end
+
+      def render_record_not_found(error)
+        render json: { error: error.message }, status: :not_found
       end
 
       def success_payload(result)

@@ -1,3 +1,13 @@
+---
+description: Swagger and rswag standards for API controllers and API documentation specs
+globs:
+  - app/controllers/api/**/*.rb
+  - spec/integration/**/*.rb
+  - spec/swagger_helper.rb
+  - config/initializers/rswag*.rb
+alwaysApply: false
+---
+
 # Swagger and rswag rules
 
 - Cover API endpoints with rswag specs under `spec/integration`.

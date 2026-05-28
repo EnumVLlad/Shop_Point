@@ -1,3 +1,11 @@
+---
+description: Rails view standards for ERB templates and presentation helpers
+globs:
+  - app/views/**/*.erb
+  - app/helpers/**/*.rb
+alwaysApply: false
+---
+
 # Views rules
 
 - Keep Rails views focused on presentation and simple conditionals.

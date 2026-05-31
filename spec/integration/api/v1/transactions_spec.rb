@@ -68,12 +68,10 @@ RSpec.describe "API V1 Transactions", type: :request do
                required: %w[transaction user]
 
         run_test! do |response|
-          body = JSON.parse(response.body)
-
-          expect(body.dig("transaction", "order_number")).to eq("LC-3001")
-          expect(body.dig("transaction", "points")).to eq(9)
-          expect(body.dig("user", "points_balance")).to eq(49)
-          expect(body.dig("user", "tier_points")).to eq(109)
+          expect(JSON.parse(response.body).dig("transaction", "order_number")).to eq("LC-3001")
+          expect(JSON.parse(response.body).dig("transaction", "points")).to eq(9)
+          expect(JSON.parse(response.body).dig("user", "points_balance")).to eq(49)
+          expect(JSON.parse(response.body).dig("user", "tier_points")).to eq(109)
         end
       end
 
@@ -93,9 +91,7 @@ RSpec.describe "API V1 Transactions", type: :request do
         schema "$ref" => "#/components/schemas/error"
 
         run_test! do |response|
-          body = JSON.parse(response.body)
-
-          expect(body["error"]).to eq("Redeemed points cannot exceed available balance")
+          expect(JSON.parse(response.body)["error"]).to eq("Redeemed points cannot exceed available balance")
         end
       end
     end

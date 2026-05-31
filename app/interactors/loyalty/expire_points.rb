@@ -1,7 +1,5 @@
 module Loyalty
-  class ExpirePoints
-    include Interactor
-
+  class ExpirePoints < ApplicationInteractor
     EXPIRATION_AGE = 30.days
     EARNING_SOURCE = "purchase".freeze
 

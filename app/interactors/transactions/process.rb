@@ -1,7 +1,5 @@
 module Transactions
-  class Process
-    include Interactor::Organizer
-
+  class Process < Transactions::ApplicationOrganizer
     organize Transactions::CalculatePoints, Transactions::Apply
   end
 end

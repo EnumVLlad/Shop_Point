@@ -3,11 +3,14 @@ require "rails_helper"
 RSpec.describe ApplicationInteractor do
   before do
     stub_const("ValidatedInteractor", Class.new(described_class) do
+      expects :amount
+
       validates :amount, presence: true
       validates :amount, numericality: { greater_than: 0 }, allow_blank: true
 
       def call
         context.processed = true
+        context.seen_amount = amount
       end
     end)
   end
@@ -18,6 +21,7 @@ RSpec.describe ApplicationInteractor do
 
       expect(result).to be_success
       expect(result.processed).to be(true)
+      expect(result.seen_amount).to eq(100)
     end
 
     it "fails before call when context validations fail" do

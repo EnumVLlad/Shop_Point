@@ -14,6 +14,10 @@ class ApplicationInteractor
 
   before :validate_context!
 
+  def self.expects(*attributes)
+    delegate(*attributes, to: :context)
+  end
+
   def read_attribute_for_validation(attribute)
     context.public_send(attribute) if context.respond_to?(attribute)
   end
